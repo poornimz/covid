@@ -1,0 +1,38 @@
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.covid/
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# AWS EC2 SSH keys & sensitive credentials
+*.pem
+*.ppk
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Local dataset & archives (keep saved model & class_indices.json tracked)
+CovidDataset/
+data/
+dataset/
+*.zip
+*.tar.gz
+*.rar
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
