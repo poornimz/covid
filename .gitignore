@@ -36,3 +36,5 @@ dataset/
 Thumbs.db
 .vscode/
 .idea/
+
+*.keras

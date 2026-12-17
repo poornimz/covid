@@ -3,7 +3,7 @@ import numpy as np
 import streamlit as st
 import tensorflow as tf
 from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import Conv2D, MaxPooling2D, Dropout, Flatten, Dense, Input
+from tensorflow.keras.layers import Conv2D, MaxPooling2D, Dropout, GlobalAveragePooling2D, Dense, Input
 from PIL import Image
 
 st.set_page_config(
@@ -22,7 +22,7 @@ def build_cnn_model():
         Conv2D(64, kernel_size=(3, 3), activation="relu"),
         MaxPooling2D(pool_size=(2, 2)),
         Dropout(0.25),
-        Flatten(),
+        GlobalAveragePooling2D(),
         Dense(64, activation="relu"),
         Dropout(0.5),
         Dense(1, activation="sigmoid"),
@@ -32,7 +32,7 @@ def build_cnn_model():
 @st.cache_resource
 def load_artifacts():
     model = build_cnn_model()
-    model.load_weights("covid19_cnn_model.keras")
+    model.load_weights("covid19_cnn.weights.h5")
     with open("class_indices.json", "r", encoding="utf-8") as f:
         class_indices = json.load(f)
     idx_to_class = {int(v): k for k, v in class_indices.items()}
